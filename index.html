@@ -1,0 +1,345 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buku Tamu Sekolah 
+        SMK TI DWIGUNA
+    </title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+            color: #080808;
+        }
+
+        header {
+            background: linear-gradient(135deg, #ffb732, hsl(39, 100%, 58%));
+            color: white;
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        header h1 {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 30px auto;
+            padding: 0 15px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            color: #123c69;
+            margin-bottom: 20px;
+            font-size: 21px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .full {
+            grid-column: span 2;
+        }
+
+        label {
+            font-weight: 600;
+            margin-bottom: 7px;
+            font-size: 14px;
+        }
+
+        input, textarea, select {
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            border-color: #2563eb;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        button {
+            border: none;
+            padding: 12px 20px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .btn-simpan {
+            background: #f88502;
+            color: white;
+            margin-top: 20px;
+            width: 100%;
+        }
+
+        .btn-simpan:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-hapus {
+            background: #dc2626;
+            color: white;
+            padding: 7px 12px;
+        }
+
+        .btn-hapus:hover {
+            background: #b91c1c;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th, td {
+            padding: 13px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 13px;
+        }
+
+        th {
+            background: #eff6ff;
+            color: #123c69;
+        }
+
+        tr:hover {
+            background: #f8fafc;
+        }
+
+        .jumlah {
+            color: #2563eb;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        @media(max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full {
+                grid-column: span 1;
+            }
+
+            header h1 {
+                font-size: 23px;
+            }
+            
+.btn-simpan:disabled {
+    cursor: not-allowed;
+}
+
+.spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 3px solid rgba(255,255,255,0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: putar 0.7s linear infinite;
+    vertical-align: middle;
+    margin-right: 8px;
+}
+
+@keyframes putar {
+    to {
+        transform: rotate(360deg);
+    }
+}
+    
+.logo-sekolah {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    margin-bottom: 15px;
+    background: white;
+    border-radius: 50%;
+    padding: 5px;
+}
+
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://unpkg.com/html5-qrcode"></script>
+</head>
+
+<body>
+
+<header>
+    <img src="LOGO-SMK-TI-DWIGUNA.png"
+         alt="logo-sekolah"
+         class="logo-sekolah">
+
+    <h1>BUKU TAMU SEKOLAH SMK TI DWIGUNA</h1>
+    <p>Selamat Datang di Lingkungan Sekolah SMK TI DWIGUNA</p>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h2>📝 Form Pengisian Buku Tamu</h2>
+
+        <form id="formTamu">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Nama Lengkap</label>
+                    <input type="text" id="nama"
+                        placeholder="Masukkan nama lengkap"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label>Asal Instansi</label>
+                    <input type="text" id="instansi"
+                        placeholder="Contoh: Dinas Pendidikan"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label>Nomor HP</label>
+                    <input type="tel" id="hp"
+                        placeholder="08xxxxxxxxxx"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label>Orang yang Dituju</label>
+                    <input type="text" id="tujuan"
+                        placeholder="Nama guru atau staf"
+                        required>
+                </div>
+
+                <div class="form-group full">
+                    <label>Keperluan Kunjungan</label>
+                    <textarea id="keperluan"
+                        placeholder="Tuliskan keperluan kunjungan..."
+                        required></textarea>
+                </div>
+
+            </div>
+
+            <button type="submit" class="btn-simpan">
+                SIMPAN DATA TAMU
+            </button>
+
+        </form>
+    </div>
+
+
+    <div class="card" id="qrCard" style="display:none;text-align:center;">
+        <h2>✅ QR Code Tamu Berhasil Dibuat</h2>
+        <p id="qrNama" style="margin:10px 0;color:#475569;"></p>
+        <div id="qrcode" style="display:flex;justify-content:center;margin:18px auto;"></div>
+        <button type="button" id="downloadQr" class="btn-simpan" style="margin-top:0;">UNDUH QR CODE</button>
+        <p style="font-size:12px;color:#64748b;margin-top:12px;">Tunjukkan QR Code ini kepada petugas saat tiba di sekolah.</p>
+    </div>
+
+    <div class="card" id="scanCard">
+        <h2>📷 Scan QR Code Kedatangan</h2>
+        <p style="margin-bottom:15px;color:#475569;font-size:14px;">Pindai QR Code tamu untuk mencatat waktu kedatangan.</p>
+        <div id="reader" style="max-width:480px;margin:0 auto 15px;"></div>
+        <button type="button" id="startScan" class="btn-simpan" style="margin-top:0;">MULAI SCAN KAMERA</button>
+        <button type="button" id="stopScan" class="btn-hapus" disabled>HENTIKAN KAMERA</button>
+        <p id="scanMessage" style="padding:12px;margin-top:12px;background:#f1f5f9;border-radius:8px;">Kamera belum dijalankan.</p>
+        <label for="manualCode" style="display:block;margin-top:15px;">Atau masukkan kode QR secara manual</label>
+        <input id="manualCode" type="text" placeholder="Tempel kode QR di sini" style="width:100%;margin:8px 0;">
+        <button type="button" id="manualCheckin" class="btn-simpan" style="margin-top:0;">CATAT KEDATANGAN</button>
+    </div>
+
+    <div class="card">
+        <h2>📊 Data Pengunjung</h2>
+
+        <p>Total Pengunjung</p>
+        <div class="jumlah" id="total">0</div>
+
+        <br>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Tanggal & Jam</th>
+                        <th>Nama</th>
+                        <th>Instansi</th>
+                        <th>Nomor HP</th>
+                        <th>Tujuan</th>
+                        <th>Keperluan</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody id="daftarTamu">
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    &copy; 2026 Buku Tamu Sekolah | Sistem Informasi Pengunjung
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://unpkg.com/html5-qrcode"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
